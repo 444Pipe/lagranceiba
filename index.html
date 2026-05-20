@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="La Gran Ceiba Gastrobar — Coctelería de autor, cortes selectos y eventos especiales en Restrepo, Meta. Reserva tu mesa." />
+    <meta name="theme-color" content="#080808" />
+    <title>La Gran Ceiba Gastrobar | Coctelería de Autor & Eventos en Restrepo, Meta</title>
+
+    <link rel="icon" type="image/jpeg" href="statics/logoceibva.jpg" />
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#080808',
+                        coal: '#101010',
+                        ash: '#1a1a1a',
+                        gold: '#F4C430',
+                        gold2: '#FFC107',
+                        cream: '#f5efe1',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        glow: '0 0 40px -10px rgba(244, 196, 48, 0.45)',
+                        glowSoft: '0 0 80px -20px rgba(244, 196, 48, 0.35)',
+                    },
+                    backdropBlur: {
+                        xs: '2px',
+                    },
+                },
+            },
+        };
+    </script>
+
+    <style>
+        /* ---------- Base ---------- */
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #080808;
+            color: #f5efe1;
+            overflow-x: hidden;
+        }
+        .font-display { font-family: 'Cormorant Garamond', serif; letter-spacing: 0.5px; }
+
+        /* ---------- Scrollbar ---------- */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #080808; }
+        ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 6px; }
+        ::-webkit-scrollbar-thumb:hover { background: #F4C430; }
+
+        /* ---------- Texturas / Backgrounds ---------- */
+        .bg-grain {
+            background-image: radial-gradient(rgba(244, 196, 48, 0.06) 1px, transparent 1px),
+                              radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 24px 24px, 8px 8px;
+            background-position: 0 0, 12px 12px;
+        }
+        .bg-hero {
+            background:
+                radial-gradient(ellipse at top, rgba(244, 196, 48, 0.10) 0%, transparent 55%),
+                radial-gradient(ellipse at bottom, rgba(244, 196, 48, 0.06) 0%, transparent 60%),
+                linear-gradient(180deg, rgba(8,8,8,0.55) 0%, rgba(8,8,8,0.85) 60%, #080808 100%),
+                url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        @media (max-width: 768px) {
+            .bg-hero { background-attachment: scroll; }
+        }
+
+        /* ---------- Glassmorphism ---------- */
+        .glass {
+            background: rgba(20, 20, 20, 0.55);
+            backdrop-filter: blur(14px) saturate(140%);
+            -webkit-backdrop-filter: blur(14px) saturate(140%);
+            border: 1px solid rgba(244, 196, 48, 0.15);
+        }
+        .glass-soft {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .nav-blur {
+            background: rgba(8, 8, 8, 0.55);
+            backdrop-filter: blur(16px) saturate(160%);
+            -webkit-backdrop-filter: blur(16px) saturate(160%);
+            border-bottom: 1px solid rgba(244, 196, 48, 0.08);
+        }
+        .nav-blur.scrolled {
+            background: rgba(8, 8, 8, 0.85);
+            border-bottom-color: rgba(244, 196, 48, 0.18);
+            box-shadow: 0 6px 32px -10px rgba(0, 0, 0, 0.8);
+        }
+
+        /* ---------- Botones ---------- */
+        .btn-gold {
+            position: relative;
+            background: linear-gradient(135deg, #F4C430 0%, #FFD75A 50%, #F4C430 100%);
+            color: #080808;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 48px -12px rgba(244, 196, 48, 0.55);
+        }
+        .btn-gold::after {
+            content: '';
+            position: absolute; inset: 0;
+            border-radius: inherit;
+            box-shadow: 0 0 0 0 rgba(244, 196, 48, 0.55);
+            animation: pulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            pointer-events: none;
+        }
+        @keyframes pulse {
+            0%   { box-shadow: 0 0 0 0 rgba(244, 196, 48, 0.45); }
+            70%  { box-shadow: 0 0 0 18px rgba(244, 196, 48, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(244, 196, 48, 0); }
+        }
+
+        .btn-ghost {
+            border: 1px solid rgba(244, 196, 48, 0.5);
+            color: #F4C430;
+            transition: all 0.3s ease;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .btn-ghost:hover {
+            background: #F4C430;
+            color: #080808;
+            box-shadow: 0 12px 36px -10px rgba(244, 196, 48, 0.4);
+        }
+
+        /* ---------- Divisor decorativo ---------- */
+        .divider-leaf {
+            display: flex; align-items: center; justify-content: center;
+            gap: 1rem; color: #F4C430;
+        }
+        .divider-leaf::before,
+        .divider-leaf::after {
+            content: '';
+            flex: 1; max-width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(244, 196, 48, 0.6), transparent);
+        }
+
+        /* ---------- Texto destacado ---------- */
+        .title-line {
+            position: relative;
+            display: inline-block;
+        }
+        .title-line::after {
+            content: '';
+            position: absolute;
+            left: 50%; transform: translateX(-50%);
+            bottom: -14px;
+            width: 60px; height: 2px;
+            background: #F4C430;
+        }
+
+        /* ---------- Menú cards ---------- */
+        .menu-card {
+            transition: transform 0.5s cubic-bezier(.2,.8,.2,1), box-shadow 0.5s ease, border-color 0.5s ease;
+            transform-style: preserve-3d;
+        }
+        .menu-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(244, 196, 48, 0.45);
+            box-shadow: 0 30px 60px -20px rgba(0,0,0,0.7), 0 0 60px -15px rgba(244, 196, 48, 0.25);
+        }
+        .menu-card .card-icon {
+            transition: transform 0.6s cubic-bezier(.2,.8,.2,1);
+        }
+        .menu-card:hover .card-icon { transform: rotate(-6deg) scale(1.08); }
+
+        /* ---------- Inputs ---------- */
+        .input-field {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #f5efe1;
+            transition: all 0.3s ease;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: #F4C430;
+            background: rgba(244, 196, 48, 0.05);
+            box-shadow: 0 0 0 3px rgba(244, 196, 48, 0.15);
+        }
+        .input-field::placeholder { color: rgba(245, 239, 225, 0.35); }
+        select.input-field option { background: #101010; color: #f5efe1; }
+
+        /* ---------- Animaciones de entrada ---------- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.9s ease, transform 0.9s cubic-bezier(.2,.8,.2,1);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+
+        /* ---------- Logo glow ---------- */
+        .logo-halo {
+            position: relative;
+        }
+        .logo-halo::before {
+            content: '';
+            position: absolute; inset: -30px;
+            background: radial-gradient(circle, rgba(244, 196, 48, 0.35) 0%, transparent 65%);
+            filter: blur(20px);
+            z-index: -1;
+            animation: halo 6s ease-in-out infinite;
+        }
+        @keyframes halo {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50%      { opacity: 1;   transform: scale(1.08); }
+        }
+
+        /* ---------- Modal ---------- */
+        .modal-backdrop {
+            background: rgba(8, 8, 8, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .modal-panel {
+            animation: modalIn 0.45s cubic-bezier(.2,.8,.2,1);
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.97); }
+            to   { opacity: 1; transform: translateY(0)    scale(1); }
+        }
+
+        /* ---------- Floating CTA ---------- */
+        .float-cta {
+            box-shadow: 0 12px 36px -10px rgba(244, 196, 48, 0.6);
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-6px); }
+        }
+
+        /* ---------- Mobile menu ---------- */
+        .mobile-menu {
+            transform: translateY(-110%);
+            transition: transform 0.45s cubic-bezier(.2,.8,.2,1);
+        }
+        .mobile-menu.open { transform: translateY(0); }
+
+        /* ---------- Marquee (frase corrida) ---------- */
+        .marquee-track {
+            display: flex; gap: 3rem;
+            animation: marquee 30s linear infinite;
+            white-space: nowrap;
+        }
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+
+        /* ---------- Carrusel horizontal ---------- */
+        .carousel {
+            position: relative;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 30px 80px -30px rgba(0,0,0,0.85), 0 0 60px -20px rgba(244, 196, 48, 0.18);
+        }
+        .carousel-track {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #0a0a0a;
+            overflow: hidden;
+            border-radius: 1.25rem;
+        }
+        @media (max-width: 640px) {
+            .carousel-track { aspect-ratio: 4 / 3; }
+        }
+        .carousel-slide {
+            position: absolute; inset: 0;
+            opacity: 0;
+            transform: scale(1.06);
+            transition: opacity 1s ease, transform 7s ease-out;
+            pointer-events: none;
+        }
+        .carousel-slide.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+        .carousel-slide img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            filter: saturate(1.08) contrast(1.04);
+        }
+        /* Vignette sutil para integrar con el tema oscuro */
+        .carousel-slide::after {
+            content: '';
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at center, transparent 60%, rgba(8,8,8,0.45) 100%),
+                linear-gradient(180deg, transparent 60%, rgba(8,8,8,0.5) 100%);
+            pointer-events: none;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%; transform: translateY(-50%);
+            width: 50px; height: 50px;
+            border-radius: 999px;
+            background: rgba(8, 8, 8, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(244, 196, 48, 0.4);
+            color: #F4C430;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 4;
+        }
+        .carousel-btn:hover {
+            background: #F4C430;
+            color: #080808;
+            box-shadow: 0 12px 32px -8px rgba(244, 196, 48, 0.6);
+            transform: translateY(-50%) scale(1.08);
+        }
+        .carousel-btn.prev { left: 18px; }
+        .carousel-btn.next { right: 18px; }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 18px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 8px;
+            z-index: 4;
+        }
+        .carousel-dot {
+            width: 8px; height: 8px;
+            border-radius: 999px;
+            background: rgba(245, 239, 225, 0.45);
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+        .carousel-dot.active {
+            background: #F4C430;
+            width: 28px;
+            box-shadow: 0 0 12px rgba(244, 196, 48, 0.6);
+        }
+        .carousel-counter {
+            position: absolute;
+            top: 18px; right: 18px;
+            background: rgba(8, 8, 8, 0.65);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #F4C430;
+            font-size: 11px;
+            letter-spacing: 0.25em;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(244, 196, 48, 0.3);
+            z-index: 4;
+            font-weight: 600;
+        }
+
+        /* Miniaturas horizontales */
+        .carousel-thumbs {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+            overflow-x: auto;
+            scrollbar-width: thin;
+            padding: 4px 2px 12px;
+            scroll-snap-type: x mandatory;
+        }
+        .carousel-thumbs::-webkit-scrollbar { height: 6px; }
+        .carousel-thumbs::-webkit-scrollbar-track { background: transparent; }
+        .carousel-thumbs::-webkit-scrollbar-thumb { background: rgba(244, 196, 48, 0.3); border-radius: 6px; }
+
+        .carousel-thumb {
+            flex: 0 0 auto;
+            width: 110px; height: 70px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            opacity: 0.5;
+            transition: all 0.35s ease;
+            cursor: pointer;
+            padding: 0; background: none;
+            scroll-snap-align: start;
+        }
+        .carousel-thumb img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+        .carousel-thumb:hover {
+            opacity: 0.85;
+            border-color: rgba(244, 196, 48, 0.5);
+        }
+        .carousel-thumb.active {
+            opacity: 1;
+            border-color: #F4C430;
+            box-shadow: 0 8px 22px -6px rgba(244, 196, 48, 0.5);
+            transform: translateY(-2px);
+        }
+        @media (max-width: 640px) {
+            .carousel-thumb { width: 86px; height: 56px; }
+        }
+    </style>
+</head>
+
+<body class="bg-ink text-cream antialiased">
+
+    <!-- ============ NAVBAR ============ -->
+    <header id="navbar" class="nav-blur fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <nav class="max-w-7xl mx-auto px-5 sm:px-8 py-3 flex items-center justify-between">
+            <a href="#inicio" class="flex items-center gap-3 group">
+                <img src="statics/logoceibva.jpg" alt="La Gran Ceiba" class="w-11 h-11 rounded-full ring-1 ring-gold/40 group-hover:ring-gold transition-all" />
+                <div class="hidden sm:block leading-tight">
+                    <p class="font-display text-gold text-lg font-semibold tracking-wide">La Gran Ceiba</p>
+                    <p class="text-[10px] uppercase tracking-[0.3em] text-cream/60">Gastrobar</p>
+                </div>
+            </a>
+
+            <ul class="hidden md:flex items-center gap-8 text-sm uppercase tracking-wider">
+                <li><a href="#menu" class="hover:text-gold transition-colors">Menú</a></li>
+                <li><a href="#reservas" class="hover:text-gold transition-colors">Reservas</a></li>
+                <li><a href="#eventos" class="hover:text-gold transition-colors">Eventos</a></li>
+                <li><a href="#ubicacion" class="hover:text-gold transition-colors">Ubicación</a></li>
+            </ul>
+
+            <a href="#reservas" class="hidden md:inline-flex btn-gold px-5 py-2.5 rounded-full text-xs">Reservar</a>
+
+            <button id="menuToggle" aria-label="Abrir menú" class="md:hidden text-gold p-2">
+                <svg id="iconOpen" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                <svg id="iconClose" class="hidden" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </nav>
+
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="mobile-menu md:hidden absolute top-full left-0 right-0 nav-blur border-t border-gold/10">
+            <ul class="flex flex-col px-6 py-6 gap-4 text-sm uppercase tracking-wider">
+                <li><a href="#menu" class="block py-2 border-b border-white/5 hover:text-gold">Menú</a></li>
+                <li><a href="#reservas" class="block py-2 border-b border-white/5 hover:text-gold">Reservas</a></li>
+                <li><a href="#eventos" class="block py-2 border-b border-white/5 hover:text-gold">Eventos</a></li>
+                <li><a href="#ubicacion" class="block py-2 border-b border-white/5 hover:text-gold">Ubicación</a></li>
+                <li class="pt-2"><a href="#reservas" class="btn-gold inline-flex w-full justify-center px-5 py-3 rounded-full text-xs">Reservar Mesa</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <section id="inicio" class="bg-hero relative min-h-screen flex items-center justify-center px-5 pt-24 pb-20">
+        <!-- top sparkle -->
+        <div class="absolute inset-0 bg-grain opacity-40 pointer-events-none"></div>
+
+        <div class="relative z-10 text-center max-w-3xl mx-auto">
+            <div class="logo-halo inline-block mb-8 reveal">
+                <img src="statics/logoceibva.jpg" alt="La Gran Ceiba Gastrobar" class="w-32 sm:w-40 mx-auto rounded-full ring-2 ring-gold/60 shadow-glow" />
+            </div>
+
+            <p class="text-gold uppercase tracking-[0.4em] text-[11px] sm:text-xs mb-5 reveal delay-1">Restrepo, Meta · Coctelería de Autor</p>
+
+            <h1 class="font-display text-5xl sm:text-7xl md:text-8xl font-medium leading-[1.05] mb-6 reveal delay-2">
+                Donde la <span class="italic text-gold">tradición</span><br />
+                se encuentra con el <span class="italic text-gold">sabor</span>
+            </h1>
+
+            <p class="text-cream/70 max-w-xl mx-auto text-base sm:text-lg leading-relaxed mb-10 reveal delay-3">
+                Cocina con alma, cocteles que cuentan historias y noches inolvidables bajo la sombra de nuestra gran ceiba.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center reveal delay-4">
+                <a href="#reservas" class="btn-gold px-8 py-4 rounded-full text-sm">Reserva tu Mesa</a>
+                <a href="#menu" class="btn-ghost px-8 py-4 rounded-full text-sm">Ver el Menú</a>
+            </div>
+
+            <!-- Indicador scroll -->
+            <div class="mt-20 flex justify-center reveal delay-4">
+                <a href="#bienvenida" class="text-gold/70 hover:text-gold transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="animate-bounce" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="bg-gold text-ink py-3 overflow-hidden border-y border-gold2/40">
+        <div class="marquee-track text-sm uppercase tracking-[0.3em] font-semibold">
+            <span>✦ Coctelería de Autor</span><span>✦ Cortes Premium</span><span>✦ Eventos Privados</span><span>✦ Música en Vivo</span><span>✦ Reservas Disponibles</span>
+            <span>✦ Coctelería de Autor</span><span>✦ Cortes Premium</span><span>✦ Eventos Privados</span><span>✦ Música en Vivo</span><span>✦ Reservas Disponibles</span>
+        </div>
+    </div>
+
+    <!-- ============ BIENVENIDA / STORY ============ -->
+    <section id="bienvenida" class="relative py-24 sm:py-32 px-5">
+        <div class="max-w-6xl mx-auto">
+            <!-- Texto centrado arriba -->
+            <div class="max-w-3xl mx-auto text-center mb-16 reveal">
+                <p class="text-gold uppercase tracking-[0.4em] text-xs mb-4">Nuestra Historia</p>
+                <h2 class="font-display text-4xl sm:text-6xl mb-6 leading-tight">
+                    Un refugio bajo la <span class="text-gold italic">gran ceiba</span>.
+                </h2>
+                <p class="text-cream/75 leading-relaxed mb-5">
+                    Inspirados en el árbol que da nombre y sombra a los encuentros del llano, La Gran Ceiba Gastrobar es un espacio donde la
+                    cocina de autor, la coctelería artesanal y la calidez de Restrepo se reúnen para crear experiencias memorables.
+                </p>
+                <p class="text-cream/65 leading-relaxed">
+                    Cada plato, cada copa y cada nota musical están pensados para que tu visita se convierta en un ritual.
+                </p>
+
+                <div class="grid grid-cols-3 gap-4 max-w-md mx-auto mt-10">
+                    <div class="text-center">
+                        <p class="font-display text-3xl text-gold">+50</p>
+                        <p class="text-xs uppercase tracking-widest text-cream/60 mt-1">Cocteles</p>
+                    </div>
+                    <div class="text-center border-x border-white/10">
+                        <p class="font-display text-3xl text-gold">5★</p>
+                        <p class="text-xs uppercase tracking-widest text-cream/60 mt-1">Experiencia</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="font-display text-3xl text-gold">∞</p>
+                        <p class="text-xs uppercase tracking-widest text-cream/60 mt-1">Momentos</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carrusel horizontal full-width -->
+            <div class="reveal delay-2">
+                <div id="ceibaCarousel" class="carousel glass p-2">
+                    <div class="carousel-track" data-carousel-track>
+                        <div class="carousel-slide active"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=85" alt="Patio con luces colgantes al atardecer" loading="lazy" /></div>
+                        <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1800&q=85" alt="Bar cálido con luces ámbar" loading="lazy" /></div>
+                        <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1800&q=85" alt="Coctelería de autor" loading="lazy" /></div>
+                        <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1800&q=85" alt="Mesa servida con detalles cálidos" loading="lazy" /></div>
+                        <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=1800&q=85" alt="Cortes a la parrilla" loading="lazy" /></div>
+                        <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1592861956120-e524fc739696?auto=format&fit=crop&w=1800&q=85" alt="Bartender preparando un trago" loading="lazy" /></div>
+                        <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1485872299712-d9054ea75c2c?auto=format&fit=crop&w=1800&q=85" alt="Coctel de autor" loading="lazy" /></div>
+                        <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=85" alt="Ambiente nocturno del salón" loading="lazy" /></div>
+                        <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1538488881038-e252a119ace7?auto=format&fit=crop&w=1800&q=85" alt="Terraza tropical iluminada" loading="lazy" /></div>
+                    </div>
+
+                    <span class="carousel-counter" data-carousel-counter>01 / 09</span>
+
+                    <button class="carousel-btn prev" aria-label="Anterior" data-carousel-prev>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+                    </button>
+                    <button class="carousel-btn next" aria-label="Siguiente" data-carousel-next>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+                    </button>
+
+                    <div class="carousel-dots" data-carousel-dots></div>
+                </div>
+
+                <!-- Thumbnails strip -->
+                <div class="carousel-thumbs" data-carousel-thumbs>
+                    <button class="carousel-thumb active"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=240&q=70" alt="" loading="lazy" /></button>
+                    <button class="carousel-thumb"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=240&q=70" alt="" loading="lazy" /></button>
+                    <button class="carousel-thumb"><img src="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=240&q=70" alt="" loading="lazy" /></button>
+                    <button class="carousel-thumb"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=240&q=70" alt="" loading="lazy" /></button>
+                    <button class="carousel-thumb"><img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=240&q=70" alt="" loading="lazy" /></button>
+                    <button class="carousel-thumb"><img src="https://images.unsplash.com/photo-1592861956120-e524fc739696?auto=format&fit=crop&w=240&q=70" alt="" loading="lazy" /></button>
+                    <button class="carousel-thumb"><img src="https://images.unsplash.com/photo-1485872299712-d9054ea75c2c?auto=format&fit=crop&w=240&q=70" alt="" loading="lazy" /></button>
+                    <button class="carousel-thumb"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=240&q=70" alt="" loading="lazy" /></button>
+                    <button class="carousel-thumb"><img src="https://images.unsplash.com/photo-1538488881038-e252a119ace7?auto=format&fit=crop&w=240&q=70" alt="" loading="lazy" /></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ MENÚ ============ -->
+    <section id="menu" class="relative py-24 sm:py-32 px-5 bg-coal">
+        <div class="absolute inset-0 bg-grain opacity-30 pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <p class="text-gold uppercase tracking-[0.4em] text-xs mb-4">La Carta</p>
+                <h2 class="font-display text-4xl sm:text-6xl mb-4 title-line">Nuestro Menú</h2>
+                <p class="text-cream/65 max-w-xl mx-auto mt-10">
+                    Explora una selección curada de sabores: desde entradas para compartir hasta cortes que se cocinan a fuego lento.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1: Cócteles -->
+                <button onclick="openMenu('cocteles')" class="menu-card glass text-left p-7 rounded-2xl group reveal">
+                    <div class="card-icon w-14 h-14 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" stroke="#F4C430" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 22h8M12 11v11M5 3l7 8 7-8H5z"/></svg>
+                    </div>
+                    <h3 class="font-display text-2xl mb-2 text-gold">Coctelería</h3>
+                    <p class="text-sm text-cream/65 mb-5">Mixología de autor con destilados premium e ingredientes locales.</p>
+                    <span class="text-xs uppercase tracking-widest text-gold/80 inline-flex items-center gap-2">
+                        Explorar <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </span>
+                </button>
+
+                <!-- Card 2: Entradas -->
+                <button onclick="openMenu('entradas')" class="menu-card glass text-left p-7 rounded-2xl group reveal delay-1">
+                    <div class="card-icon w-14 h-14 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" stroke="#F4C430" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+                    </div>
+                    <h3 class="font-display text-2xl mb-2 text-gold">Entradas</h3>
+                    <p class="text-sm text-cream/65 mb-5">Bocados perfectos para compartir y abrir el apetito.</p>
+                    <span class="text-xs uppercase tracking-widest text-gold/80 inline-flex items-center gap-2">
+                        Explorar <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </span>
+                </button>
+
+                <!-- Card 3: Cortes -->
+                <button onclick="openMenu('cortes')" class="menu-card glass text-left p-7 rounded-2xl group reveal delay-2">
+                    <div class="card-icon w-14 h-14 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" stroke="#F4C430" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12c0-3 3-7 9-7s9 4 9 7-3 7-9 7-9-4-9-7z"/><path d="M9 12h6"/></svg>
+                    </div>
+                    <h3 class="font-display text-2xl mb-2 text-gold">Cortes de Carne</h3>
+                    <p class="text-sm text-cream/65 mb-5">Carnes seleccionadas a la parrilla, jugosas y bien sazonadas.</p>
+                    <span class="text-xs uppercase tracking-widest text-gold/80 inline-flex items-center gap-2">
+                        Explorar <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </span>
+                </button>
+
+                <!-- Card 4: Postres -->
+                <button onclick="openMenu('postres')" class="menu-card glass text-left p-7 rounded-2xl group reveal delay-3">
+                    <div class="card-icon w-14 h-14 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" stroke="#F4C430" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 18l1.5-9h9L18 18z"/><path d="M5 18h14"/><path d="M9 9V6a3 3 0 016 0v3"/></svg>
+                    </div>
+                    <h3 class="font-display text-2xl mb-2 text-gold">Postres</h3>
+                    <p class="text-sm text-cream/65 mb-5">El cierre dulce perfecto para una noche memorable.</p>
+                    <span class="text-xs uppercase tracking-widest text-gold/80 inline-flex items-center gap-2">
+                        Explorar <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </span>
+                </button>
+            </div>
+
+            <p class="text-center text-cream/50 text-sm mt-10 italic">* Haz clic en cualquier categoría para ver los platos destacados.</p>
+        </div>
+    </section>
+
+    <!-- ============ EVENTOS ============ -->
+    <section id="eventos" class="relative py-24 sm:py-32 px-5 overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=2000&q=80"
+                 alt="" class="w-full h-full object-cover opacity-20" />
+            <div class="absolute inset-0 bg-gradient-to-b from-ink via-ink/85 to-ink"></div>
+        </div>
+
+        <div class="relative max-w-5xl mx-auto text-center">
+            <div class="reveal">
+                <p class="text-gold uppercase tracking-[0.4em] text-xs mb-4">Eventos Especiales</p>
+                <h2 class="font-display text-4xl sm:text-6xl mb-6 title-line">Celebra a lo grande</h2>
+                <p class="text-cream/70 max-w-2xl mx-auto mt-10 mb-12">
+                    Cumpleaños, aniversarios, cenas corporativas o esa noche que merece ser inolvidable. Diseñamos cada experiencia a tu medida.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-5 mt-10">
+                <div class="glass-soft p-6 rounded-2xl reveal delay-1">
+                    <p class="font-display text-3xl text-gold mb-2">01</p>
+                    <h4 class="font-semibold tracking-wide mb-2">Cumpleaños</h4>
+                    <p class="text-xs text-cream/65">Brindis personalizado, decoración y sorpresas.</p>
+                </div>
+                <div class="glass-soft p-6 rounded-2xl reveal delay-2">
+                    <p class="font-display text-3xl text-gold mb-2">02</p>
+                    <h4 class="font-semibold tracking-wide mb-2">Aniversarios</h4>
+                    <p class="text-xs text-cream/65">Una noche íntima con menú degustación.</p>
+                </div>
+                <div class="glass-soft p-6 rounded-2xl reveal delay-3">
+                    <p class="font-display text-3xl text-gold mb-2">03</p>
+                    <h4 class="font-semibold tracking-wide mb-2">Corporativos</h4>
+                    <p class="text-xs text-cream/65">Espacios reservados para tu equipo o clientes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ RESERVAS ============ -->
+    <section id="reservas" class="relative py-24 sm:py-32 px-5 bg-coal">
+        <div class="absolute inset-0 bg-grain opacity-30 pointer-events-none"></div>
+
+        <div class="relative max-w-3xl mx-auto">
+            <div class="text-center mb-12 reveal">
+                <p class="text-gold uppercase tracking-[0.4em] text-xs mb-4">Reserva</p>
+                <h2 class="font-display text-4xl sm:text-6xl mb-4 title-line">Asegura tu Mesa</h2>
+                <p class="text-cream/65 mt-10">Completa el formulario y nuestro equipo confirmará tu reserva en menos de 2 horas.</p>
+            </div>
+
+            <form id="reservationForm" class="glass p-7 sm:p-10 rounded-3xl space-y-5 reveal delay-1" novalidate>
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-cream/70 mb-2">Nombre Completo</label>
+                        <input type="text" name="nombre" required placeholder="Tu nombre" class="input-field w-full px-4 py-3 rounded-lg" />
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-cream/70 mb-2">Teléfono</label>
+                        <input type="tel" name="telefono" required placeholder="300 000 0000" class="input-field w-full px-4 py-3 rounded-lg" />
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-3 gap-5">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-cream/70 mb-2">Fecha</label>
+                        <input type="date" name="fecha" required class="input-field w-full px-4 py-3 rounded-lg" />
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-cream/70 mb-2">Hora</label>
+                        <input type="time" name="hora" required class="input-field w-full px-4 py-3 rounded-lg" />
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-cream/70 mb-2">Personas</label>
+                        <select name="personas" required class="input-field w-full px-4 py-3 rounded-lg">
+                            <option value="">Seleccionar</option>
+                            <option>2</option><option>3</option><option>4</option><option>5</option>
+                            <option>6</option><option>8</option><option>10</option><option>+10</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-cream/70 mb-2">Tipo de Evento</label>
+                    <select name="tipoEvento" required class="input-field w-full px-4 py-3 rounded-lg">
+                        <option value="">Selecciona el motivo de tu visita</option>
+                        <option>Cena Casual</option>
+                        <option>Cumpleaños</option>
+                        <option>Aniversario</option>
+                        <option>Evento Corporativo</option>
+                        <option>Cita Romántica</option>
+                        <option>Reunión con Amigos</option>
+                        <option>Otro</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-cream/70 mb-2">Comentarios (opcional)</label>
+                    <textarea name="comentarios" rows="3" placeholder="Sorpresas, alergias, preferencias..." class="input-field w-full px-4 py-3 rounded-lg resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="btn-gold w-full py-4 rounded-full text-sm mt-4">Confirmar Reserva</button>
+
+                <p class="text-xs text-cream/40 text-center mt-3">Al enviar este formulario aceptas que nos pongamos en contacto contigo para confirmar tu reserva.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ============ UBICACIÓN / FOOTER ============ -->
+    <section id="ubicacion" class="relative py-24 sm:py-32 px-5">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-14 reveal">
+                <p class="text-gold uppercase tracking-[0.4em] text-xs mb-4">Visítanos</p>
+                <h2 class="font-display text-4xl sm:text-6xl mb-4 title-line">Nuestra Ubicación</h2>
+                <p class="text-cream/65 mt-10">KM 2 vía Restrepo — Cumaral · Te esperamos bajo la sombra de la gran ceiba.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-5 gap-8 items-stretch">
+                <div class="lg:col-span-3 glass rounded-3xl overflow-hidden p-2 reveal">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3978.764838592447!2d-73.5449941!3d4.2659025999999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3fd50063f9e639%3A0x78befc2f7048d9b4!2sLa%20gran%20ceiba%20gastrobar!5e0!3m2!1ses-419!2sco!4v1779227995860!5m2!1ses-419!2sco"
+                            width="100%" height="450" style="border:0; border-radius: 1.25rem; filter: invert(90%) hue-rotate(180deg) saturate(0.7);"
+                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+
+                <div class="lg:col-span-2 glass rounded-3xl p-8 flex flex-col justify-between reveal delay-2">
+                    <div>
+                        <h3 class="font-display text-3xl text-gold mb-6">Contacto</h3>
+
+                        <ul class="space-y-5 text-sm">
+                            <li class="flex gap-4">
+                                <span class="w-9 h-9 shrink-0 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="#F4C430" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                </span>
+                                <div>
+                                    <p class="uppercase tracking-widest text-xs text-cream/60 mb-1">Dirección</p>
+                                    <a href="https://www.google.com/maps/place/La+gran+ceiba+gastrobar" target="_blank" rel="noopener" class="text-cream/90 hover:text-gold transition-colors">KM 2 vía Restrepo — Cumaral, Meta</a>
+                                </div>
+                            </li>
+
+                            <li class="flex gap-4">
+                                <span class="w-9 h-9 shrink-0 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="#F4C430" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92V21a1 1 0 01-1.11 1A19.86 19.86 0 012 4.11 1 1 0 013 3h4.09a1 1 0 011 .75l1 4a1 1 0 01-.29 1L7.21 10.21a16 16 0 006.58 6.58l1.41-1.59a1 1 0 011-.29l4 1a1 1 0 01.75 1z"/></svg>
+                                </span>
+                                <div>
+                                    <p class="uppercase tracking-widest text-xs text-cream/60 mb-1">Teléfono</p>
+                                    <a href="tel:+573213650060" class="text-cream/90 hover:text-gold transition-colors">+57 321 365 0060</a>
+                                </div>
+                            </li>
+
+                            <li class="flex gap-4">
+                                <span class="w-9 h-9 shrink-0 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="#F4C430" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                </span>
+                                <div>
+                                    <p class="uppercase tracking-widest text-xs text-cream/60 mb-1">Horario</p>
+                                    <p class="text-cream/90">Mar — Dom · 5:00 PM – 1:00 AM</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-white/10">
+                        <p class="uppercase tracking-widest text-xs text-cream/60 mb-4">Síguenos</p>
+                        <div class="flex gap-3">
+                            <a href="https://www.instagram.com/lagranceibagastrobar/" target="_blank" rel="noopener" aria-label="Instagram" class="w-11 h-11 rounded-full glass-soft flex items-center justify-center hover:bg-gold hover:text-ink transition-all">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                            </a>
+                            <a href="https://wa.me/573213650060" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-11 h-11 rounded-full glass-soft flex items-center justify-center hover:bg-gold hover:text-ink transition-all">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+                            </a>
+                            <a href="https://www.google.com/maps/place/La+gran+ceiba+gastrobar" target="_blank" rel="noopener" aria-label="Google Maps" class="w-11 h-11 rounded-full glass-soft flex items-center justify-center hover:bg-gold hover:text-ink transition-all">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer estricto -->
+        <footer class="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/45">
+            <div class="flex items-center gap-3">
+                <img src="statics/logoceibva.jpg" alt="" class="w-8 h-8 rounded-full" />
+                <span>© <span id="year"></span> La Gran Ceiba Gastrobar. Todos los derechos reservados.</span>
+            </div>
+            <p>Diseñado con <span class="text-gold">♦</span> en Restrepo, Meta</p>
+        </footer>
+    </section>
+
+    <!-- ============ FLOATING CTA ============ -->
+    <a href="https://wa.me/573213650060" target="_blank" rel="noopener" aria-label="WhatsApp"
+       class="float-cta fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-gold text-ink flex items-center justify-center hover:scale-110 transition-transform">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413"/></svg>
+    </a>
+
+    <!-- ============ MODAL MENU ============ -->
+    <div id="menuModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-5">
+        <div class="modal-backdrop absolute inset-0" onclick="closeMenu()"></div>
+
+        <div class="modal-panel relative glass rounded-3xl max-w-3xl w-full max-h-[85vh] overflow-y-auto p-7 sm:p-10">
+            <button onclick="closeMenu()" aria-label="Cerrar" class="absolute top-5 right-5 w-10 h-10 rounded-full glass-soft flex items-center justify-center hover:bg-gold hover:text-ink transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+
+            <p class="text-gold uppercase tracking-[0.4em] text-xs mb-3">Categoría</p>
+            <h3 id="modalTitle" class="font-display text-4xl text-cream mb-8"></h3>
+
+            <div id="modalItems" class="space-y-5"></div>
+
+            <div class="mt-8 pt-6 border-t border-white/10 flex justify-end">
+                <a href="#reservas" onclick="closeMenu()" class="btn-gold px-6 py-3 rounded-full text-xs">Reservar para Probarlos</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ TOAST ============ -->
+    <div id="toast" class="fixed bottom-24 right-6 z-50 hidden glass px-5 py-4 rounded-2xl text-sm max-w-xs shadow-glow">
+        <p class="text-gold font-semibold mb-1">¡Reserva enviada!</p>
+        <p class="text-cream/75 text-xs">Te contactaremos pronto para confirmar.</p>
+    </div>
+
+    <!-- ============ SCRIPT ============ -->
+    <script>
+        /* ---------- Año dinámico ---------- */
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        /* ---------- Navbar scroll ---------- */
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+
+        /* ---------- Mobile menu ---------- */
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const iconOpen = document.getElementById('iconOpen');
+        const iconClose = document.getElementById('iconClose');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            iconOpen.classList.toggle('hidden');
+            iconClose.classList.toggle('hidden');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+        }));
+
+        /* ---------- Reveal on scroll ---------- */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        /* ---------- Modal Menú ---------- */
+        const menuData = {
+            cocteles: {
+                title: 'Coctelería de Autor',
+                items: [
+                    { name: 'Ceiba Negra',        desc: 'Ron añejo, café, cacao y un toque cítrico.',         price: '$32.000' },
+                    { name: 'Llanero del Río',    desc: 'Aguardiente, maracuyá, jengibre y miel.',            price: '$28.000' },
+                    { name: 'Mostaza Old Fashion',desc: 'Bourbon, azúcar moreno, bitter y naranja flameada.', price: '$36.000' },
+                    { name: 'Brisa Tropical',     desc: 'Gin, mango biche, albahaca y tónica artesanal.',     price: '$30.000' },
+                    { name: 'Humo de la Sabana',  desc: 'Mezcal, lima, agave y ahumado en madera.',           price: '$38.000' },
+                ],
+            },
+            entradas: {
+                title: 'Entradas para Compartir',
+                items: [
+                    { name: 'Tabla Ceibeña',       desc: 'Selección de quesos madurados, embutidos y mermeladas.', price: '$45.000' },
+                    { name: 'Carpaccio de Res',    desc: 'Láminas finas con alcaparras, parmesano y rúgula.',      price: '$32.000' },
+                    { name: 'Croquetas de Costilla',desc: 'Costilla desmechada, miel de panela y aioli ahumado.',  price: '$28.000' },
+                    { name: 'Ceviche Llanero',     desc: 'Pesca del día, mango, cilantro y leche de tigre.',       price: '$34.000' },
+                ],
+            },
+            cortes: {
+                title: 'Cortes de Carne',
+                items: [
+                    { name: 'Tomahawk 800g',     desc: 'Madurado 30 días, sal en escamas y mantequilla de hierbas.', price: '$140.000' },
+                    { name: 'Punta de Anca',     desc: 'Corte llanero clásico, papas rústicas y chimichurri.',       price: '$58.000' },
+                    { name: 'Lomo Fino al Carbón', desc: 'Reducción de vino tinto y puré trufado.',                  price: '$62.000' },
+                    { name: 'Costillas BBQ Ceiba', desc: 'Cocción lenta 8 horas en salsa de la casa.',               price: '$54.000' },
+                ],
+            },
+            postres: {
+                title: 'Postres',
+                items: [
+                    { name: 'Volcán de Chocolate', desc: 'Corazón líquido de cacao con helado artesanal.', price: '$22.000' },
+                    { name: 'Cheesecake de Maracuyá', desc: 'Cremoso, ácido y con base de galleta tostada.', price: '$20.000' },
+                    { name: 'Tres Leches del Llano', desc: 'Versión esponjosa con caramelo de panela.',     price: '$18.000' },
+                ],
+            },
+        };
+
+        const modal = document.getElementById('menuModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalItems = document.getElementById('modalItems');
+
+        function openMenu(key) {
+            const data = menuData[key];
+            if (!data) return;
+            modalTitle.textContent = data.title;
+            modalItems.innerHTML = data.items.map(item => `
+                <div class="flex justify-between items-start gap-6 pb-4 border-b border-white/5 last:border-0">
+                    <div>
+                        <h4 class="font-display text-xl text-cream">${item.name}</h4>
+                        <p class="text-sm text-cream/60 mt-1">${item.desc}</p>
+                    </div>
+                    <span class="text-gold font-semibold whitespace-nowrap">${item.price}</span>
+                </div>`).join('');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+
+        /* ---------- Carrusel Historia ---------- */
+        (function initCarousel() {
+            const root = document.getElementById('ceibaCarousel');
+            if (!root) return;
+
+            const track = root.querySelector('[data-carousel-track]');
+            const slides = Array.from(track.querySelectorAll('.carousel-slide'));
+            const prevBtn = root.querySelector('[data-carousel-prev]');
+            const nextBtn = root.querySelector('[data-carousel-next]');
+            const dotsWrap = root.querySelector('[data-carousel-dots]');
+            const counter = root.querySelector('[data-carousel-counter]');
+            // Las miniaturas viven fuera del .carousel (hermano), las buscamos en el padre
+            const thumbsWrap = root.parentElement.querySelector('[data-carousel-thumbs]');
+            const thumbs = thumbsWrap ? Array.from(thumbsWrap.querySelectorAll('.carousel-thumb')) : [];
+
+            let index = 0;
+            const total = slides.length;
+            const AUTOPLAY_MS = 5000;
+            let timer = null;
+
+            // Crear dots
+            slides.forEach((_, i) => {
+                const dot = document.createElement('button');
+                dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+                dot.setAttribute('aria-label', `Ir a la imagen ${i + 1}`);
+                dot.addEventListener('click', () => goTo(i, true));
+                dotsWrap.appendChild(dot);
+            });
+            const dots = Array.from(dotsWrap.children);
+
+            // Vincular miniaturas
+            thumbs.forEach((th, i) => {
+                th.setAttribute('aria-label', `Imagen ${i + 1}`);
+                th.addEventListener('click', () => goTo(i, true));
+            });
+
+            function update() {
+                slides.forEach((s, i) => s.classList.toggle('active', i === index));
+                dots.forEach((d, i) => d.classList.toggle('active', i === index));
+                thumbs.forEach((t, i) => t.classList.toggle('active', i === index));
+                counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+
+                // Scroll horizontal SOLO dentro del contenedor (no afecta scroll vertical del documento)
+                if (thumbs[index] && thumbsWrap) {
+                    const thumb = thumbs[index];
+                    const target = thumb.offsetLeft - (thumbsWrap.clientWidth / 2) + (thumb.clientWidth / 2);
+                    thumbsWrap.scrollTo({ left: target, behavior: 'smooth' });
+                }
+            }
+            function goTo(i, fromUser) {
+                index = (i + total) % total;
+                update();
+                if (fromUser) restart();
+            }
+            function next() { goTo(index + 1); }
+            function prev() { goTo(index - 1); }
+            function start() { timer = setInterval(next, AUTOPLAY_MS); }
+            function stop()  { if (timer) clearInterval(timer); timer = null; }
+            function restart() { stop(); start(); }
+
+            nextBtn.addEventListener('click', () => { next(); restart(); });
+            prevBtn.addEventListener('click', () => { prev(); restart(); });
+
+            // Pausar autoplay al hover sobre el carrusel o las miniaturas
+            root.addEventListener('mouseenter', stop);
+            root.addEventListener('mouseleave', start);
+            if (thumbsWrap) {
+                thumbsWrap.addEventListener('mouseenter', stop);
+                thumbsWrap.addEventListener('mouseleave', start);
+            }
+
+            // Teclado cuando el carrusel está visible
+            document.addEventListener('keydown', (e) => {
+                const rect = root.getBoundingClientRect();
+                const visible = rect.top < window.innerHeight && rect.bottom > 0;
+                if (!visible) return;
+                if (e.key === 'ArrowRight') { next(); restart(); }
+                if (e.key === 'ArrowLeft')  { prev(); restart(); }
+            });
+
+            // Swipe táctil
+            let touchStart = null;
+            track.addEventListener('touchstart', (e) => { touchStart = e.touches[0].clientX; }, { passive: true });
+            track.addEventListener('touchend', (e) => {
+                if (touchStart === null) return;
+                const diff = e.changedTouches[0].clientX - touchStart;
+                if (Math.abs(diff) > 40) { diff < 0 ? next() : prev(); restart(); }
+                touchStart = null;
+            });
+
+            // Pausar autoplay si la pestaña no está visible
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) stop(); else start();
+            });
+
+            update();
+            start();
+        })();
+
+        /* ---------- Reservas (manejo del form) ---------- */
+        const form = document.getElementById('reservationForm');
+        const toast = document.getElementById('toast');
+
+        // Fecha mínima = hoy
+        const fechaInput = form.querySelector('input[name="fecha"]');
+        const today = new Date().toISOString().split('T')[0];
+        fechaInput.setAttribute('min', today);
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            // Aquí iría el POST al backend (Django, etc.)
+            // const data = Object.fromEntries(new FormData(form));
+            // fetch('/api/reservas/', { method: 'POST', body: JSON.stringify(data), headers: {'Content-Type':'application/json'} })
+
+            form.reset();
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 4500);
+
+            // Smooth scroll back up
+            window.scrollTo({ top: document.getElementById('reservas').offsetTop - 80, behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+</html>
